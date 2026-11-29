@@ -24,9 +24,12 @@ section { margin: 0 0 7pt; }
 .row .date { white-space: nowrap; padding-left: 12pt; }
 .title { font-weight: bold; font-style: italic; text-decoration: underline; }
 p { margin: 0; }
-ul { margin: 0; padding: 0 0 0 18pt; list-style: disc; }
-li { margin: 0; padding-left: 0; }
-li::marker { font-size: 10pt; }
+ul { margin: 0; padding: 0 0 0 18pt; list-style: none; }
+/* bullet dots are drawn here so award icons can share the exact same marker box */
+li { margin: 0; padding-left: 0; position: relative; }
+li::before, .awm { position: absolute; left: -9.75pt; width: 8pt; top: 0; height: 1.12em; display: flex; align-items: center; justify-content: center; }
+li::before { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2.8pt' height='2.8pt' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5'/%3E%3C/svg%3E"); line-height: 0; }
+li.award::before { content: none; }
 a { color: #0563C1; text-decoration: underline; }
 .edu .org { color: #353744; }
 .edu .degree { margin-top: 5pt; }
@@ -38,8 +41,6 @@ a { color: #0563C1; text-decoration: underline; }
 .pubs li { break-inside: avoid; }
 .pubs i { display: block; }
 .grp { margin-top: 3pt; }
-li.award { list-style: none; position: relative; }
-.awm { position: absolute; left: -9.75pt; width: 8pt; top: 0; height: 1.12em; display: flex; align-items: center; justify-content: center; }
 .aw { height: 0.68em; width: 0.51em; fill: #e0a800; }
 .pagebreak { break-before: page; }
 </style>
@@ -130,14 +131,14 @@ li.award { list-style: none; position: relative; }
 <div class="degree">M.S. in Electrical and Computer Engineering – GPA (3.80)</div>
 <ul>
 <li><b>Research Project:</b> Opportunistic navigation exploiting LTE, 5G, and low Earth Orbit satellite signals.</li>
-<li><b>Best Presentation Award</b> at <b>ION GNSS+ 2021</b> for my reinforcement learning for multipath mitigation work</li>
+<li class="award"><span class="awm"><svg class="aw"><use href="#award"/></svg></span><b>Best Presentation Award</b> at <b>ION GNSS+ 2021</b> for my reinforcement learning for multipath mitigation work</li>
 </ul>
 </div>
 <div class="entry edu-item">
 <div class="org" style="font-weight:bold">Lebanese American University <span style="font-weight:normal">–</span> <i style="font-weight:normal">Byblos, Lebanon</i></div>
 <div class="row degree"><span>B.E. Electrical Engineering – GPA (3.91)</span><span class="date">2016 - 2020</span></div>
 <ul>
-<li><b>Full Scholarship</b> by the University Scholarship (USP) hosted by the <b>US Embassy</b>.</li>
+<li class="award"><span class="awm"><svg class="aw"><use href="#award"/></svg></span><b>Full Scholarship</b> by the University Scholarship (USP) hosted by the <b>US Embassy</b>.</li>
 </ul>
 </div>
 </section>
