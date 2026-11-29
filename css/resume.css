@@ -175,6 +175,47 @@ section.resume-section .resume-item .resume-content p {
   margin-bottom: 0.35rem;
 }
 
+section.resume-section .resume-item .resume-content ul:not(.fa-ul) {
+  padding-left: 1.4rem;
+}
+
+section.resume-section .resume-item .resume-content ul:not(.fa-ul) li {
+  list-style: none;
+  position: relative;
+}
+
+section.resume-section .resume-item .resume-content ul:not(.fa-ul) li::before,
+section.resume-section .resume-item .resume-content ul:not(.fa-ul) li.award > i {
+  position: absolute;
+  left: -1.25em;
+  top: 0;
+  width: 1.25em;
+  height: 1.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+section.resume-section .resume-item .resume-content ul:not(.fa-ul) li::before {
+  content: "";
+  background: radial-gradient(circle, currentColor 0 0.17em, transparent 0.18em);
+}
+
+section.resume-section .resume-item .resume-content ul:not(.fa-ul) li.award::before {
+  content: none;
+}
+
+section.resume-section .resume-item .resume-content ul:not(.fa-ul) li.award > i {
+  font-size: 1em;
+  line-height: 1;
+}
+
+section.resume-section .resume-item .resume-content ul:not(.fa-ul) li.award > i::before {
+  font-size: 0.76em;
+  position: relative;
+  top: 0.025em;
+}
+
 @media (min-width: 768px) {
   section.resume-section {
     padding-top: 4rem !important;

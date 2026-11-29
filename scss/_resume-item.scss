@@ -8,6 +8,41 @@ section.resume-section {
       p {
         margin-bottom: 0.35rem;
       }
+      // draw bullet dots ourselves so award icons share the exact same marker box
+      ul:not(.fa-ul) {
+        padding-left: 1.4rem;
+        li {
+          list-style: none;
+          position: relative;
+        }
+        li::before,
+        li.award > i {
+          position: absolute;
+          left: -1.25em;
+          top: 0;
+          width: 1.25em;
+          height: 1.5em;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        li::before {
+          content: "";
+          background: radial-gradient(circle, currentColor 0 0.17em, transparent 0.18em);
+        }
+        li.award::before {
+          content: none;
+        }
+        li.award > i {
+          font-size: 1em;
+          line-height: 1;
+          &::before {
+            font-size: 0.76em;
+            position: relative;
+            top: 0.025em;
+          }
+        }
+      }
     }
   }
 }
